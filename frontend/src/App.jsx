@@ -177,15 +177,16 @@ export default function App() {
     <div className="flex min-h-dvh flex-col text-slate-950">
       <a href="#main-content" className="skip-link visually-hidden">Skip to main content</a>
 
-      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-white/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-          <button type="button" className="tap flex items-center gap-2.5 text-left" onClick={() => go('Home')}>
-            <BallMark />
-            <span>
-              <span className="font-display block text-lg font-extrabold leading-none tracking-tight">
+      <header className="safe-top sticky top-0 z-30 border-b border-[var(--border)] bg-white/88 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
+          <button type="button" className="tap flex min-w-0 items-center gap-2 text-left sm:gap-2.5" onClick={() => go('Home')}>
+            <span className="sm:hidden"><BallMark size="sm" /></span>
+            <span className="hidden sm:inline-flex"><BallMark /></span>
+            <span className="min-w-0">
+              <span className="font-display block truncate text-base font-extrabold leading-none tracking-tight sm:text-lg">
                 Krikbuzz <span className="text-emerald-700">Live</span>
               </span>
-              <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
+              <span className="mt-0.5 block truncate text-[9px] font-bold uppercase tracking-[0.16em] text-slate-500 sm:text-[10px] sm:tracking-[0.18em]">
                 Match centre
               </span>
             </span>
@@ -207,7 +208,7 @@ export default function App() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <span
               className={`hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold lg:inline-flex ${
                 online ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'
@@ -220,15 +221,17 @@ export default function App() {
             {session ? (
               <button
                 type="button"
-                className="tap rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 shadow-xs hover:bg-slate-50 sm:text-sm"
+                className="tap inline-flex max-w-[9.5rem] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 shadow-xs hover:bg-slate-50 sm:max-w-none sm:px-3 sm:text-sm"
                 onClick={() => setSession(null)}
               >
-                {session.user.name} · Out
+                <span className="truncate">{session.user.name}</span>
+                <span className="shrink-0 text-slate-400">·</span>
+                <span className="shrink-0">Out</span>
               </button>
             ) : (
               <button
                 type="button"
-                className="tap rounded-full bg-emerald-700 px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-800 sm:text-sm"
+                className="tap shrink-0 rounded-full bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-emerald-800 sm:px-3.5 sm:text-sm"
                 onClick={() => go('Login')}
               >
                 Sign in
@@ -238,14 +241,17 @@ export default function App() {
         </div>
       </header>
 
-      <main id="main-content" className="mx-auto grid w-full max-w-5xl flex-1 gap-4 px-4 py-4 pb-28 sm:py-5 md:pb-12">
-        <div className="flex items-center justify-between lg:hidden">
+      <main id="main-content" className="mx-auto grid w-full min-w-0 max-w-5xl flex-1 gap-3.5 px-3 py-3.5 sm:gap-4 sm:px-4 sm:py-5">
+        <div className="flex items-center justify-between gap-2 lg:hidden">
           <p className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
             online ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'
           }`} role="status">
             <span className={`size-1.5 rounded-full ${online ? 'bg-emerald-600' : 'bg-amber-500'}`} />
             {connection}
           </p>
+          <span className="text-[11px] font-semibold text-slate-400">
+            {match?.id ? 'Demo T20' : ''}
+          </span>
         </div>
 
         {matchError && page !== 'Login' && <SetupHelp message={matchError} />}
@@ -267,10 +273,69 @@ export default function App() {
         {page === 'Login' && <LoginScreen setSession={setSession} go={go} />}
       </main>
 
-      <footer className="hidden border-t border-[var(--border)] bg-white/60 py-5 md:block">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 text-xs text-slate-500">
-          <p className="font-semibold text-slate-700">Krikbuzz Live · Real-time T20 Match Centre</p>
-          <p>React 19 · Vite · Express 5 · Socket.IO · Supabase · Gemini</p>
+      <footer className="site-footer mt-6 pb-20 md:mt-10 md:pb-0">
+        <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+            <div className="min-w-0">
+              <button type="button" onClick={() => go('Home')} className="tap inline-flex items-center gap-2.5 text-left">
+                <BallMark size="sm" />
+                <span>
+                  <span className="font-display block text-lg font-extrabold leading-none tracking-tight text-white">
+                    Krikbuzz <span className="text-emerald-300">Live</span>
+                  </span>
+                  <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-300/75">
+                    Real-time Match Centre
+                  </span>
+                </span>
+              </button>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-emerald-100/75">
+                Live ball-by-ball T20 scoring, over predictions, fan chat, and grounded AI commentary built for every screen.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-950/60 px-3 py-1 text-[11px] font-semibold text-emerald-200">
+                <span className={`size-1.5 rounded-full ${online ? 'bg-emerald-400 live-dot' : 'bg-amber-400'}`} />
+                {online ? 'Live feed connected' : 'Reconnecting feed'}
+              </span>
+            </div>
+
+            <nav aria-label="Footer">
+              <h2 className="font-display text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">Match Centre</h2>
+              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-1">
+                {NAV.map(([id, label]) => (
+                  <li key={id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        go(id);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className={`text-left transition hover:text-white ${page === id ? 'font-bold text-white' : 'text-emerald-100/75'}`}
+                    >
+                      {label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div>
+              <h2 className="font-display text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">Built With</h2>
+              <ul className="mt-3 flex flex-wrap gap-1.5 text-xs font-semibold text-emerald-100/85">
+                {['React 19', 'Vite', 'Tailwind CSS', 'Express 5', 'Socket.IO', 'Supabase', 'Gemini AI'].map((tech) => (
+                  <li key={tech} className="rounded-full border border-emerald-400/20 bg-white/5 px-2.5 py-1">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-xs leading-relaxed text-emerald-100/60">
+                Featured fixture: {match?.team_a || 'Mumbai Mavericks'} vs {match?.team_b || 'Delhi Dynamos'}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-5 text-xs text-emerald-200/65 sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} Krikbuzz Live. All rights reserved.</p>
+            <p>Crafted by <span className="font-semibold text-emerald-100">Harshit Singh</span></p>
+          </div>
         </div>
       </footer>
 
@@ -278,7 +343,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="toast-pill fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-emerald-950 px-4 py-2 text-xs font-bold text-white shadow-lg md:bottom-6"
+          className="toast-pill fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-emerald-950 px-4 py-2 text-center text-xs font-bold text-white shadow-lg md:bottom-6"
         >
           {toast}
         </div>
@@ -286,7 +351,7 @@ export default function App() {
 
       <nav
         aria-label="Mobile"
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-[var(--border)] bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        className="safe-bottom fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-[var(--border)] bg-white/95 backdrop-blur-md md:hidden"
       >
         {NAV.map(([id, label]) => {
           const active = page === id;
@@ -297,11 +362,11 @@ export default function App() {
               aria-current={active ? 'page' : undefined}
               onClick={() => go(id)}
               className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition ${
-                active ? 'border-t-2 border-emerald-700 text-emerald-800' : 'border-t-2 border-transparent text-slate-500'
+                active ? 'border-t-2 border-emerald-700 bg-emerald-50/50 text-emerald-800' : 'border-t-2 border-transparent text-slate-500'
               }`}
             >
               <NavIcon name={id} />
-              {label}
+              <span className="truncate">{label}</span>
             </button>
           );
         })}

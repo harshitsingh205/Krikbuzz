@@ -13,8 +13,8 @@ export function HomeScreen({ balls, phase, summary, go }) {
   const latestScore = balls.at(-1)?.score;
 
   return (
-    <div className="view-enter grid gap-4 lg:grid-cols-[1.42fr_0.82fr]">
-      <div className="space-y-4">
+    <div className="view-enter grid min-w-0 gap-4 lg:grid-cols-[1.42fr_0.82fr]">
+      <div className="min-w-0 space-y-4">
         <section className="card p-4 sm:p-5">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div>
@@ -82,7 +82,7 @@ export function HomeScreen({ balls, phase, summary, go }) {
         </section>
       </div>
 
-      <aside className="space-y-4">
+      <aside className="min-w-0 space-y-4">
         {summary && <SummaryCard summary={summary} />}
 
         <section className="card p-4 sm:p-5">
@@ -163,8 +163,8 @@ export function SummaryCard({ summary }) {
 export function LiveScreen({ balls, summary }) {
   const score = balls.at(-1)?.score;
   return (
-    <div className="view-enter grid gap-4 lg:grid-cols-[1.08fr_0.92fr]">
-      <div className="space-y-4">
+    <div className="view-enter grid min-w-0 gap-4 lg:grid-cols-[1.08fr_0.92fr]">
+      <div className="min-w-0 space-y-4">
         <BattingTable score={score} />
         <BowlingTable rows={bowlingCard(balls)} />
         {summary && <SummaryCard summary={summary} />}
@@ -241,7 +241,7 @@ export function PredictScreen({ token, go, refreshKey, phase }) {
   }
 
   return (
-    <div className="view-enter mx-auto max-w-xl space-y-4">
+    <div className="view-enter mx-auto w-full min-w-0 max-w-xl space-y-4">
       <section className="card p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-xl font-bold text-slate-900">Predict the next over</h2>
@@ -265,7 +265,7 @@ export function PredictScreen({ token, go, refreshKey, phase }) {
           </div>
         )}
 
-        <div className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
           {OPTIONS.map((option) => {
             const selected = mineForOpen?.choice === option.id;
             return (
@@ -273,7 +273,7 @@ export function PredictScreen({ token, go, refreshKey, phase }) {
                 key={option.id}
                 type="button"
                 aria-pressed={selected}
-                className={`tap rounded-2xl border px-2 py-5 text-center transition sm:py-6 ${
+                className={`tap min-w-0 rounded-2xl border px-1.5 py-4 text-center transition sm:px-2 sm:py-6 ${
                   selected
                     ? 'border-emerald-700 bg-emerald-700 text-white shadow-md'
                     : 'border-slate-200 bg-white text-slate-900 hover:border-emerald-600 hover:bg-emerald-50/50 disabled:opacity-50'
@@ -281,8 +281,8 @@ export function PredictScreen({ token, go, refreshKey, phase }) {
                 disabled={busy || !info?.openOver || !!mineForOpen}
                 onClick={() => pick(option.id)}
               >
-                <span className="block font-display text-2xl font-extrabold tabular-nums">{option.title}</span>
-                <span className={`mt-1 block text-xs font-semibold ${selected ? 'text-emerald-100' : 'text-slate-600'}`}>{option.hint}</span>
+                <span className="block font-display text-lg font-extrabold tabular-nums sm:text-2xl">{option.title}</span>
+                <span className={`mt-1 block text-[11px] font-semibold sm:text-xs ${selected ? 'text-emerald-100' : 'text-slate-600'}`}>{option.hint}</span>
                 <span className={`mt-0.5 hidden text-[11px] sm:block ${selected ? 'text-emerald-200' : 'text-slate-400'}`}>{option.detail}</span>
               </button>
             );
@@ -474,13 +474,13 @@ export function ChatScreen({ token, go, chatPing, resetCount }) {
         <label htmlFor="chat-input" className="visually-hidden">Chat message</label>
         <input
           id="chat-input"
-          className={fieldClass}
+          className={`${fieldClass} min-w-0 flex-1`}
           value={text}
           maxLength={200}
           placeholder={token ? 'Message the fans…' : 'Sign in to join the chat'}
           onChange={(event) => setText(event.target.value)}
         />
-        <button type="submit" className={buttonClass} disabled={sending}>
+        <button type="submit" className={`${buttonClass} shrink-0`} disabled={sending}>
           {sending ? 'Sending…' : 'Send'}
         </button>
       </form>
@@ -525,7 +525,7 @@ export function AskScreen({ token, go }) {
   }
 
   return (
-    <section className="view-enter mx-auto flex max-w-2xl flex-col gap-3.5">
+    <section className="view-enter mx-auto flex w-full min-w-0 max-w-2xl flex-col gap-3.5">
       <div className="card p-4 sm:p-5">
         <div className="flex items-center gap-2">
           <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-900">
@@ -580,13 +580,13 @@ export function AskScreen({ token, go }) {
         <label htmlFor="ask-input" className="visually-hidden">Match question</label>
         <input
           id="ask-input"
-          className={fieldClass}
+          className={`${fieldClass} min-w-0 flex-1`}
           value={question}
           maxLength={500}
           placeholder={token ? 'Ask about players, overs, or score…' : 'Sign in to ask a question'}
           onChange={(event) => setQuestion(event.target.value)}
         />
-        <button type="submit" className={buttonClass} disabled={busy}>
+        <button type="submit" className={`${buttonClass} shrink-0`} disabled={busy}>
           {busy ? 'Asking…' : 'Ask'}
         </button>
       </form>
@@ -721,15 +721,15 @@ export function AdminBar({ token, onChange }) {
 
   return (
     <>
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/75 px-4 py-3.5 sm:px-5">
-        <div>
+      <section className="flex flex-col gap-3 rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/75 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="min-w-0">
           <h2 className="font-display text-base font-bold text-emerald-950">Admin controls</h2>
           <p className="text-xs text-emerald-900/80">Start the live simulator or reset the innings to 0/0.</p>
           {message && <p className="mt-1.5 text-xs font-semibold text-emerald-900" role="status">{message}</p>}
         </div>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className={buttonClass} disabled={busy} onClick={() => run(false)}>Start demo</button>
-          <button type="button" className={quietButton} disabled={busy} onClick={() => setConfirmOpen(true)}>Restart demo</button>
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+          <button type="button" className={`${buttonClass} w-full sm:w-auto`} disabled={busy} onClick={() => run(false)}>Start demo</button>
+          <button type="button" className={`${quietButton} w-full sm:w-auto`} disabled={busy} onClick={() => setConfirmOpen(true)}>Restart demo</button>
         </div>
       </section>
 

@@ -61,9 +61,9 @@ export function SkeletonRows({ count = 3 }) {
 
 function HeroStat({ label, value }) {
   return (
-    <div className="rounded-2xl border border-white/15 bg-white/10 px-3 py-2.5 backdrop-blur-xs">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-emerald-100/80">{label}</p>
-      <p className="font-display text-lg font-bold tabular-nums text-white sm:text-xl">{value}</p>
+    <div className="min-w-0 rounded-xl border border-white/15 bg-white/10 px-2.5 py-2 backdrop-blur-xs sm:rounded-2xl sm:px-3 sm:py-2.5">
+      <p className="truncate text-[10px] font-semibold uppercase tracking-[0.08em] text-emerald-100/80 sm:text-[11px] sm:tracking-[0.1em]">{label}</p>
+      <p className="font-display text-base font-bold tabular-nums text-white sm:text-xl">{value}</p>
     </div>
   );
 }
@@ -84,16 +84,16 @@ export function ScoreHero({ match, ball, phase, compact = false }) {
 
   return (
     <section className="hero-board" aria-label="Match scoreboard">
-      <div className="relative z-10 flex items-center justify-between border-b border-white/10 bg-black/15 px-4 py-2.5 sm:px-6">
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-100">T20 · 1st innings</span>
+      <div className="relative z-10 flex items-center justify-between gap-2 border-b border-white/10 bg-black/15 px-3.5 py-2 sm:px-6 sm:py-2.5">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="truncate text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-100 sm:text-[11px] sm:tracking-[0.16em]">T20 · 1st innings</span>
           {match?.id && (
             <span className="hidden rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-100 sm:inline">
               Match {match.id}
             </span>
           )}
         </div>
-        <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+        <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider sm:text-[11px] ${
           phase === 'live'
             ? 'bg-rose-500/90 text-white shadow-xs'
             : phase === 'completed'
@@ -105,30 +105,30 @@ export function ScoreHero({ match, ball, phase, compact = false }) {
         </span>
       </div>
 
-      <div className={`relative z-10 ${compact ? 'px-4 py-3.5 sm:px-6' : 'px-4 py-5 sm:px-6 sm:py-6'}`}>
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-emerald-100/90">
+      <div className={`relative z-10 ${compact ? 'px-3.5 py-3 sm:px-6 sm:py-3.5' : 'px-3.5 py-4 sm:px-6 sm:py-6'}`}>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-semibold text-emerald-100/90 sm:text-sm">
           <span className="text-white">{batting}</span>
-          <span className="text-xs font-medium uppercase tracking-wider text-emerald-200/70">vs</span>
+          <span className="text-[10px] font-medium uppercase tracking-wider text-emerald-200/70 sm:text-xs">vs</span>
           <span>{bowling}</span>
         </div>
 
-        <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-          <div className="flex items-baseline gap-3">
+        <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-4">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h1
               key={`${runs}-${wickets}`}
-              className={`font-display font-extrabold leading-none tracking-tight text-white tabular-nums ${compact ? 'text-4xl sm:text-5xl' : 'text-6xl sm:text-7xl'}`}
+              className={`font-display font-extrabold leading-none tracking-tight text-white tabular-nums ${compact ? 'text-4xl sm:text-5xl' : 'text-5xl sm:text-7xl'}`}
             >
-              {runs}<span className="mx-1 text-emerald-300/60">/</span>{wickets}
+              {runs}<span className="mx-0.5 text-emerald-300/60 sm:mx-1">/</span>{wickets}
             </h1>
             {compact && (
-              <span className="text-sm font-semibold tabular-nums text-emerald-100">
+              <span className="text-xs font-semibold tabular-nums text-emerald-100 sm:text-sm">
                 {score?.overs || '0.0'} ov · RR {runRate}
               </span>
             )}
           </div>
 
           {!compact && (
-            <div className={`grid min-w-[16rem] flex-1 gap-2 sm:max-w-md ${projected ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
+            <div className={`grid w-full gap-2 sm:w-auto sm:flex-1 sm:max-w-md ${projected != null ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
               <HeroStat label="Overs" value={score?.overs || '0.0'} />
               <HeroStat label="Run rate" value={runRate} />
               <HeroStat label="Extras" value={score?.extras ?? 0} />
@@ -138,31 +138,31 @@ export function ScoreHero({ match, ball, phase, compact = false }) {
         </div>
 
         {!compact && (striker || ball?.bowler) && (
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+          <div className="mt-3.5 flex flex-wrap items-center gap-1.5 text-xs sm:mt-4 sm:gap-2 sm:text-sm">
             {striker && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 font-medium text-white backdrop-blur-xs">
-                <span className="size-1.5 rounded-full bg-amber-300" aria-hidden="true" />
-                <strong className="font-bold">{striker.name}*</strong>
-                <span className="tabular-nums text-emerald-100">{striker.runs} ({striker.balls})</span>
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-1 font-medium text-white backdrop-blur-xs sm:px-3">
+                <span className="size-1.5 shrink-0 rounded-full bg-amber-300" aria-hidden="true" />
+                <strong className="truncate font-bold">{striker.name}*</strong>
+                <span className="shrink-0 tabular-nums text-emerald-100">{striker.runs} ({striker.balls})</span>
               </span>
             )}
             {partner && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/8 px-3 py-1 text-emerald-50">
-                <span>{partner.name}</span>
-                <span className="tabular-nums text-emerald-200/80">{partner.runs} ({partner.balls})</span>
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-white/8 px-2.5 py-1 text-emerald-50 sm:px-3">
+                <span className="truncate">{partner.name}</span>
+                <span className="shrink-0 tabular-nums text-emerald-200/80">{partner.runs} ({partner.balls})</span>
               </span>
             )}
             {ball?.bowler && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/15 px-3 py-1 text-emerald-100">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Bowl</span>
-                <span className="font-semibold text-white">{ball.bowler}</span>
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-white/15 bg-black/15 px-2.5 py-1 text-emerald-100 sm:px-3">
+                <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-emerald-300">Bowl</span>
+                <span className="truncate font-semibold text-white">{ball.bowler}</span>
               </span>
             )}
           </div>
         )}
 
-        <div className={compact ? 'mt-3' : 'mt-5'}>
-          <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-emerald-100/75">
+        <div className={compact ? 'mt-3' : 'mt-4 sm:mt-5'}>
+          <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-emerald-100/75 sm:text-[11px]">
             <span>Innings progress</span>
             <span className="tabular-nums">{legal} / 120 balls</span>
           </div>
@@ -257,16 +257,16 @@ export function BattingTable({ score }) {
         </span>
       </div>
       <div tabIndex="0" role="region" aria-labelledby="batting-table-heading" className="table-wrapper soft-scroll">
-        <table className="data-table min-w-[28rem]">
+        <table className="data-table">
           <caption className="visually-hidden">Batting scorecard</caption>
-          <thead className="text-xs uppercase tracking-wider text-slate-500">
+          <thead className="text-[11px] uppercase tracking-wider text-slate-500 sm:text-xs">
             <tr>
-              <th scope="col" className="px-4 py-2.5 font-semibold sm:px-5">Batter</th>
-              <th scope="col" className="px-2.5 py-2.5 text-right font-semibold">R</th>
-              <th scope="col" className="px-2.5 py-2.5 text-right font-semibold">B</th>
-              <th scope="col" className="px-2.5 py-2.5 text-right font-semibold">4s</th>
-              <th scope="col" className="px-2.5 py-2.5 text-right font-semibold">6s</th>
-              <th scope="col" className="px-4 py-2.5 text-right font-semibold sm:px-5">SR</th>
+              <th scope="col" className="px-3 py-2.5 font-semibold sm:px-5">Batter</th>
+              <th scope="col" className="px-2 py-2.5 text-right font-semibold sm:px-2.5">R</th>
+              <th scope="col" className="px-2 py-2.5 text-right font-semibold sm:px-2.5">B</th>
+              <th scope="col" className="hidden px-2.5 py-2.5 text-right font-semibold sm:table-cell">4s</th>
+              <th scope="col" className="hidden px-2.5 py-2.5 text-right font-semibold sm:table-cell">6s</th>
+              <th scope="col" className="px-3 py-2.5 text-right font-semibold sm:px-5">SR</th>
             </tr>
           </thead>
           <tbody>
@@ -276,26 +276,29 @@ export function BattingTable({ score }) {
               const atCrease = !batter.out && (isStriker || batter.n === score.nonStriker);
               return (
                 <tr key={batter.name} className="border-t border-slate-100">
-                  <th scope="row" className="border-t border-slate-100 px-4 py-3 font-semibold text-slate-900 sm:px-5">
-                    <span className="inline-flex items-center gap-1.5">
-                      {isStriker && <span className="size-1.5 rounded-full bg-emerald-600" aria-hidden="true" />}
-                      {batter.name}{isStriker ? '*' : ''}
+                  <th scope="row" className="border-t border-slate-100 px-3 py-2.5 font-semibold text-slate-900 sm:px-5 sm:py-3">
+                    <span className="inline-flex flex-wrap items-center gap-1.5">
+                      {isStriker && <span className="size-1.5 shrink-0 rounded-full bg-emerald-600" aria-hidden="true" />}
+                      <span>{batter.name}{isStriker ? '*' : ''}</span>
+                      <span className={`inline-block rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                        batter.out
+                          ? 'bg-slate-100 text-slate-500'
+                          : atCrease
+                            ? 'bg-emerald-50 text-emerald-800'
+                            : 'hidden'
+                      }`}>
+                        {batter.out ? 'out' : atCrease ? 'not out' : ''}
+                      </span>
                     </span>
-                    <span className={`ml-2 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-                      batter.out
-                        ? 'bg-slate-100 text-slate-500'
-                        : atCrease
-                          ? 'bg-emerald-50 text-emerald-800'
-                          : 'hidden'
-                    }`}>
-                      {batter.out ? 'out' : atCrease ? 'not out' : ''}
+                    <span className="mt-0.5 block text-[11px] font-medium tabular-nums text-slate-400 sm:hidden">
+                      {batter.fours || 0}×4 · {batter.sixes || 0}×6
                     </span>
                   </th>
-                  <td className="border-t border-slate-100 px-2.5 py-3 text-right font-bold tabular-nums text-slate-950">{batter.runs}</td>
-                  <td className="border-t border-slate-100 px-2.5 py-3 text-right tabular-nums text-slate-600">{batter.balls}</td>
-                  <td className="border-t border-slate-100 px-2.5 py-3 text-right tabular-nums text-slate-600">{batter.fours || 0}</td>
-                  <td className="border-t border-slate-100 px-2.5 py-3 text-right tabular-nums text-slate-600">{batter.sixes || 0}</td>
-                  <td className="border-t border-slate-100 px-4 py-3 text-right tabular-nums text-slate-700 sm:px-5">{strikeRate}</td>
+                  <td className="border-t border-slate-100 px-2 py-2.5 text-right font-bold tabular-nums text-slate-950 sm:px-2.5 sm:py-3">{batter.runs}</td>
+                  <td className="border-t border-slate-100 px-2 py-2.5 text-right tabular-nums text-slate-600 sm:px-2.5 sm:py-3">{batter.balls}</td>
+                  <td className="hidden border-t border-slate-100 px-2.5 py-3 text-right tabular-nums text-slate-600 sm:table-cell">{batter.fours || 0}</td>
+                  <td className="hidden border-t border-slate-100 px-2.5 py-3 text-right tabular-nums text-slate-600 sm:table-cell">{batter.sixes || 0}</td>
+                  <td className="border-t border-slate-100 px-3 py-2.5 text-right tabular-nums text-slate-700 sm:px-5 sm:py-3">{strikeRate}</td>
                 </tr>
               );
             })}
@@ -318,15 +321,15 @@ export function BowlingTable({ rows }) {
         <h2 id="bowling-table-heading" className="font-display text-lg font-bold text-slate-900">Bowling</h2>
       </div>
       <div tabIndex="0" role="region" aria-labelledby="bowling-table-heading" className="table-wrapper soft-scroll">
-        <table className="data-table min-w-[24rem]">
+        <table className="data-table">
           <caption className="visually-hidden">Bowling figures</caption>
-          <thead className="text-xs uppercase tracking-wider text-slate-500">
+          <thead className="text-[11px] uppercase tracking-wider text-slate-500 sm:text-xs">
             <tr>
-              <th scope="col" className="px-4 py-2.5 font-semibold sm:px-5">Bowler</th>
-              <th scope="col" className="px-2.5 py-2.5 text-right font-semibold">O</th>
-              <th scope="col" className="px-2.5 py-2.5 text-right font-semibold">R</th>
-              <th scope="col" className="px-2.5 py-2.5 text-right font-semibold">W</th>
-              <th scope="col" className="px-4 py-2.5 text-right font-semibold sm:px-5">Econ</th>
+              <th scope="col" className="px-3 py-2.5 font-semibold sm:px-5">Bowler</th>
+              <th scope="col" className="px-2 py-2.5 text-right font-semibold sm:px-2.5">O</th>
+              <th scope="col" className="px-2 py-2.5 text-right font-semibold sm:px-2.5">R</th>
+              <th scope="col" className="px-2 py-2.5 text-right font-semibold sm:px-2.5">W</th>
+              <th scope="col" className="px-3 py-2.5 text-right font-semibold sm:px-5">Econ</th>
             </tr>
           </thead>
           <tbody>
@@ -334,11 +337,11 @@ export function BowlingTable({ rows }) {
               const economy = bowler.balls ? ((bowler.runs * 6) / bowler.balls).toFixed(2) : '–';
               return (
                 <tr key={bowler.name}>
-                  <th scope="row" className="border-t border-slate-100 px-4 py-3 font-semibold text-slate-900 sm:px-5">{bowler.name}</th>
-                  <td className="border-t border-slate-100 px-2.5 py-3 text-right tabular-nums text-slate-600">{oversText(bowler.balls)}</td>
-                  <td className="border-t border-slate-100 px-2.5 py-3 text-right tabular-nums text-slate-700">{bowler.runs}</td>
-                  <td className="border-t border-slate-100 px-2.5 py-3 text-right font-bold tabular-nums text-slate-950">{bowler.wickets}</td>
-                  <td className="border-t border-slate-100 px-4 py-3 text-right tabular-nums text-slate-700 sm:px-5">{economy}</td>
+                  <th scope="row" className="border-t border-slate-100 px-3 py-2.5 font-semibold text-slate-900 sm:px-5 sm:py-3">{bowler.name}</th>
+                  <td className="border-t border-slate-100 px-2 py-2.5 text-right tabular-nums text-slate-600 sm:px-2.5 sm:py-3">{oversText(bowler.balls)}</td>
+                  <td className="border-t border-slate-100 px-2 py-2.5 text-right tabular-nums text-slate-700 sm:px-2.5 sm:py-3">{bowler.runs}</td>
+                  <td className="border-t border-slate-100 px-2 py-2.5 text-right font-bold tabular-nums text-slate-950 sm:px-2.5 sm:py-3">{bowler.wickets}</td>
+                  <td className="border-t border-slate-100 px-3 py-2.5 text-right tabular-nums text-slate-700 sm:px-5 sm:py-3">{economy}</td>
                 </tr>
               );
             })}
