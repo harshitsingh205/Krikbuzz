@@ -1,0 +1,17 @@
+{
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2",
+    "bcryptjs": "^2",
+    "cors": "^2",
+    "express": "^5",
+    "jsonwebtoken": "^9",
+    "socket.io": "^4"
+  }
+}
