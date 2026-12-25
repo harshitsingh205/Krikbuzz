@@ -1,8 +1,21 @@
 # Krikbuzz Live
 
-A small live cricket app. Fans watch a simulated T20 innings, predict the next over, chat, and ask questions that are answered from the stored score.
+A real-time T20 cricket match centre built with **React 19, Vite, Tailwind CSS v4, Express 5, Socket.IO, Supabase Postgres, and Google Gemini AI**.
 
-Mumbai Mavericks bat. Delhi Dynamos bowl. The match id is `demo`.
+Fans watch a simulated T20 innings ball by ball (**Mumbai Mavericks** vs **Delhi Dynamos**, match id `demo`), predict the next over, climb the leaderboard, chat in a moderated room, and ask grounded AI questions backed by the stored score.
+
+## Live Demo
+
+- **Web App (Vercel):** https://krikbuzz-azure.vercel.app
+- **API Health (Render):** https://krikbuzz-cz5r.onrender.com/api/health
+- **System Architecture:** [ARCHITECTURE.md](./ARCHITECTURE.md)
+
+### Trying the App (Reviewers & Recruiters)
+
+1. Open the live app above — the first load may take ~30 seconds if the free Render backend is waking from sleep.
+2. Browse the live/completed scoreboard, over momentum chart, ball-by-ball commentary, and leaderboard with no sign-in required.
+3. Sign up with any fan account to try **Next-Over Predictions**, **Moderated Fan Chat**, and **Ask Match AI**.
+4. *(Note: Admin controls to start or restart the demo simulator are intentionally restricted and not shared publicly. To run your own admin instance, follow the setup steps below and update `role = 'admin'` in Supabase. Demo admin credentials can be shared privately upon request.)*
 
 ## What you need
 
