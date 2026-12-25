@@ -63,7 +63,7 @@ SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_SERVICE_KEY=your-service-role-key
 JWT_SECRET=a-long-random-string
 GEMINI_API_KEY=your-gemini-key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 Then:
@@ -230,6 +230,39 @@ The tests cover extras, strike rotation, the end of an innings, prediction bands
 **6. Show the AI boundary (3 min).** Ask "what is the score?" and then ask for a player who is not in the squad. The first answer uses the stored total. The second should say the information is not available. Mention that commentary is generated after the broadcast.
 
 **7. Close on deploy and limits (3 min).** One Node process, service role key only on the server, passwords hashed with bcrypt, JWT for identity, role read from `users`. Limits worth saying out loud: one innings, no runs taken on a wide, no run-outs, and a fixed squad.
+
+## Feature Status
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Live T20 Scoreboard (`Home`, `Live`) | Working | Real-time Socket.IO `/ws` updates with projected score (during live play), over momentum chart, batting & bowling scorecards |
+| Gap-Free Reconnection & Replay | Working | `Map`-based sequence ordering with `since=<lastSeq>` catch-up on reconnect |
+| Admin Match Simulator (`Start` / `Restart`) | Working | Role checked against Supabase `users` table on every call; accessible native `<dialog>` confirmation |
+| Next-Over Predictions & Leaderboard | Working | Open-over lock, unique `(match_id, user_id, over_number)`, 10/3/0 scoring settled on over completion |
+| Moderated Fan Chat | Working | 5 messages / 10s rate limit + regex filter + Gemini `ALLOW`/`BLOCK` moderation |
+| Grounded Ask Match AI | Working | Database-sourced JSON facts passed inside untrusted `<question>` tags; refuses missing facts |
+| AI Ball Commentary & Innings Summary | Working | Non-blocking Gemini calls with deterministic fallback commentary |
+| Auth (Sign up / Login / Me) | Working | `bcryptjs` password hashing + HS256 JWT (`7d` expiry) |
+| Mobile Responsive UI, Favicon & Footer | Working | Responsive down to `320px`, SVG favicon, manifest, dark-emerald responsive footer |
+| Keep-Alive Automation | Working | GitHub Actions pings `/api/matches` every 3 days to prevent Supabase free-tier pausing |
+
+## Test Logins
+
+- **Fan account:** Any reviewer can click **Sign in → Need an account? Sign up** to create a fresh fan account instantly and test Predictions, Chat, and Ask AI.
+- **Admin account:** Admin credentials are intentionally not committed to this public repository for security. To test admin controls in your own instance, sign up and run:
+
+  ```sql
+  update users set role = 'admin' where email = 'you@example.com';
+  ```
+
+  *(Dedicated demo admin access can be provided privately during review if needed.)*
+
+## AI Usage Log
+
+| Area | How AI Was Used |
+| --- | --- |
+| **Runtime app AI (Gemini `gemini-3.5-flash-lite`)** | Live single-line ball commentary (async, non-blocking with deterministic fallback), family-friendly chat moderation (`ALLOW`/`BLOCK` with local regex fallback), grounded match Q&A from database JSON facts, and 2-sentence innings summary. |
+| **Development assistance** | Used AI coding assistance for UI polish (responsive scoreboard layout, accessible `<dialog>`, mobile footer, favicon), updating the deprecated `gemini-2.5-flash` model to `gemini-3.5-flash-lite`, diagnosing a `VITE_API_URL`/`CLIENT_URL` trailing-slash CORS/404 issue in deployment, and drafting `ARCHITECTURE.md` and the Supabase keep-alive GitHub Action. All cricket rules, API contracts, and deployed flows were tested locally (`node --test` + Vite build) and verified live on Vercel/Render/Supabase. |
 
 ## If something breaks
 

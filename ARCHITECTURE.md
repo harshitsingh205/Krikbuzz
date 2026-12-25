@@ -228,3 +228,18 @@ sequenceDiagram
 | Backend | Render Free Web Service | `backend` | `npm install` / `node server.js` | Single instance only; auto-resumes live match on restart |
 | Database | Supabase Free Tier | — | Run `backend/schema.sql` once | Project ref: `jesoaznzjnkzahinzmju` |
 | AI | Google AI Studio (Gemini) | — | Free quota via `GEMINI_API_KEY` | Graceful fallback commentary when absent or rate-limited |
+| Keep-Alive | GitHub Actions | — | `.github/workflows/supabase-keepalive.yml` | Pings `/api/matches` every 3 days to prevent 7-day Supabase pause |
+
+---
+
+## Design Trade-Offs & Known Limitations
+
+| Decision | Benefit | Trade-Off / Future Improvement |
+| --- | --- | --- |
+| **In-process simulator (`loops` Map) on 1 Node instance** | Zero extra infrastructure (no Redis/BullMQ), dead-simple atomic sequencing via per-match Promise queue | Cannot horizontally scale past 1 backend instance; Render free tier sleeps after ~15 min idle (auto-resumes live match on wake via `resumeDemo()`) |
+| **Snapshot score stored inside each `balls.data` JSONB** | Client reads `balls.at(-1).score` directly — zero drift between server and UI, instant replay | Larger row payload compared to normalized deltas; acceptable for a 120-ball T20 innings |
+| **Unawaited Gemini commentary after `emit('ball')`** | Slow or failing LLM responses never stall the 3-second ball loop; deterministic fallback guarantees feed continuity | Commentary arrives ~1s after the score pill updates |
+| **Service-role backend-only DB access (RLS enabled, no public policies)** | Simplest security boundary; browser never sees Supabase keys or writes directly | Every read/write incurs one extra hop through Express |
+| **In-memory chat rate limiter (`chatTimes` Map)** | Zero external dependencies and deterministic unit tests (`chatLimit.js`) | Resets on server restart and assumes a single Node process (would move to Redis in multi-node scale) |
+| **Hash routing (`#Live`, `#Predict`)** | Zero SPA rewrite rules needed on static hosts | Slightly less clean URLs than History API routing |
+| **Scope limits** | Keeps domain rules pure, testable, and auditable | Single T20 innings only, fixed squad, no run-outs, and no extra runs taken on wides/no-balls |
