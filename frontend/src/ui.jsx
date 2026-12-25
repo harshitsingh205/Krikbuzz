@@ -76,7 +76,7 @@ export function ScoreHero({ match, ball, phase, compact = false }) {
   const progress = Math.min(100, (legal / 120) * 100);
   const striker = score?.batters?.[score.striker - 1];
   const partner = score?.batters?.[score.nonStriker - 1];
-  const projected = projectedScore(score);
+  const projected = phase === 'live' ? projectedScore(score) : null;
   const phaseLabel = phase === 'live' ? 'Live' : phase === 'completed' ? 'Final' : 'Pre-match';
   const batting = match?.team_a || 'Mumbai Mavericks';
   const bowling = match?.team_b || 'Delhi Dynamos';

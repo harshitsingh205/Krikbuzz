@@ -30,7 +30,10 @@ if (existsSync(envFile)) {
 
 const PORT = process.env.PORT || 4000;
 const JWT_SECRET = process.env.JWT_SECRET;
-const origins = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map((item) => item.trim());
+const origins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((item) => item.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
 const BALL_MS = 3000;
 const DEMO_ID = 'demo';
 

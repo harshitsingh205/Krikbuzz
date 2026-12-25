@@ -169,6 +169,10 @@ export default function App() {
   const connection = caughtUp ? `${status} · ball ${caughtUp}` : status;
   const online = status === 'Connected';
 
+  useEffect(() => {
+    if (online && matchError) loadMatch();
+  }, [online, matchError, loadMatch]);
+
   return (
     <div className="flex min-h-dvh flex-col text-slate-950">
       <a href="#main-content" className="skip-link visually-hidden">Skip to main content</a>
